@@ -10,8 +10,8 @@ import ExplainPanel from './components/ExplainPanel';
 import { ChevronRight, ChevronLeft, Info, Moon, Play, Sparkles } from 'lucide-react';
 
 const DEFAULT_CONFIG: VisualConfig = {
-  particleCount: 85,
-  maxDistance: 130,
+  particleCount: 55,
+  maxDistance: 90,
   speedMultiplier: 0.9,
   particleRadius: 4.0,
   lineOpacity: 0.7,
