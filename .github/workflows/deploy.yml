@@ -3,13 +3,24 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main # Or change this to master if that's your primary branch
+      - main # 触发分支
 
+# 设置 GitHub API 权限，允许 Actions 部署网页并申请 OIDC Token
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+# 限制单次只有一个部署任务运行
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -27,8 +38,11 @@ jobs:
       - name: Compile and Build Web App
         run: npm run build
 
-      - name: Deploy Compiled static build to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          folder: dist # The output folder produced by npm run build
-          branch: gh-pages # The target branch hosting public static assets
+          path: './dist' # 告诉 GitHub 读取编译好的静态资源文件夹
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
