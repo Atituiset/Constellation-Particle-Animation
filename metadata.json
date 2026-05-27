@@ -1,0 +1,6 @@
+{
+  "name": "Constellation Particle Animation",
+  "description": "An interactive, highly polished HTML5 Canvas constellation particle animation simulation featuring velocity controls, aesthetic presets, mouse interaction, and visual tuning parameters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
